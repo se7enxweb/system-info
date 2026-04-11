@@ -1,9 +1,10 @@
 {
-    "name": "ibexa/system-info",
-    "description": "Providing information about the system Ibexa is running on, and Ibexa install itself",
-    "license": "(GPL-2.0-only or proprietary)",
+    "name": "se7enxweb/system-info",
+    "description": "Providing information about the system Exponential is running on, and Exponential install itself",
+    "license": "(GPL-2.0-or-later or proprietary)",
     "type": "ibexa-bundle",
     "replace": {
+        "ibexa/system-info": "*",
         "ezsystems/ez-support-tools": "*"
     },
     "require": {
