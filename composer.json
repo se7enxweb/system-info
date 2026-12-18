@@ -1,13 +1,14 @@
 {
-    "name": "ibexa/system-info",
+    "name": "se7enxweb/system-info",
     "description": "Providing information about the system Ibexa is running on, and Ibexa install itself",
     "license": "(GPL-2.0-only or proprietary)",
     "type": "ibexa-bundle",
     "replace": {
-        "ezsystems/ez-support-tools": "*"
+        "ezsystems/ez-support-tools": "*",
+        "ibexa/system-info": "*"
     },
     "require": {
-        "php": ">=8.5",
+        "php": ">=8.4",
         "ext-json": "*",
         "ibexa/admin-ui": "~6.0.x-dev",
         "ibexa/core": "~6.0.x-dev",
