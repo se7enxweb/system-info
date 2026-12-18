@@ -5,7 +5,7 @@
     "type": "ibexa-bundle",
     "replace": {
         "ezsystems/ez-support-tools": "*",
-        "ibexa/system-info": "*"
+        "ibexa/system-info": "^6.0"
     },
     "require": {
         "php": ">=8.4",
