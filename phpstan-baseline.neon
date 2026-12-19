@@ -13,6 +13,12 @@ parameters:
 			path: src/bundle/DependencyInjection/IbexaSystemInfoExtension.php
 
 		-
+			message: '#^Method Ibexa\\Bundle\\SystemInfo\\DependencyInjection\\IbexaSystemInfoExtension\:\:load\(\) has parameter \$configs with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/bundle/DependencyInjection/IbexaSystemInfoExtension.php
+
+		-
 			message: '#^Parameter \#4 \$condition of method Doctrine\\DBAL\\Query\\QueryBuilder\:\:innerJoin\(\) expects string\|null, Doctrine\\DBAL\\Query\\Expression\\CompositeExpression given\.$#'
 			identifier: argument.type
 			count: 1
@@ -23,3 +29,4 @@ parameters:
 			identifier: argument.type
 			count: 3
 			path: tests/bundle/SystemInfo/Registry/IdentifierBasedTest.php
+
