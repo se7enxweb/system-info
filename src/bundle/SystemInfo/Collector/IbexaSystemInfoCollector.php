@@ -4,6 +4,7 @@
  * @copyright Copyright (C) Ibexa AS. All rights reserved.
  * @license For full copyright and license information view LICENSE file distributed with this source code.
  */
+
 namespace Ibexa\Bundle\SystemInfo\SystemInfo\Collector;
 
 use DateTime;
@@ -42,6 +43,8 @@ class IbexaSystemInfoCollector implements SystemInfoCollector
         '4.2' => '2022-08-09T23:59:59+00:00',
         '4.3' => '2022-11-10T23:59:59+00:00',
         '4.4' => '2023-02-02T23:59:59+00:00',
+        '4.5' => '2023-05-12T23:59:59+00:00',
+        '4.6' => '2024-02-13T23:59:59+00:00',
     ];
 
     /**
@@ -66,7 +69,8 @@ class IbexaSystemInfoCollector implements SystemInfoCollector
         '4.2' => '2022-11-30T23:59:59+00:00',
         '4.3' => '2023-02-28T23:59:59+00:00',
         '4.4' => '2023-05-31T23:59:59+00:00',
-        '4.5' => '2024-03-31T23:59:59+00:00',
+        '4.5' => '2024-02-28T23:59:59+00:00',
+        '4.6' => '2027-02-28T23:59:59+00:00',
     ];
 
     /**
@@ -85,7 +89,8 @@ class IbexaSystemInfoCollector implements SystemInfoCollector
         '4.2' => '2022-12-31T23:59:59+00:00',
         '4.3' => '2023-03-31T23:59:59+00:00',
         '4.4' => '2023-06-30T23:59:59+00:00',
-        '4.5' => '2024-04-30T23:59:59+00:00',
+        '4.5' => '2024-05-30T23:59:59+00:00',
+        '4.6' => '2029-02-28T23:59:59+00:00',
     ];
 
     /**
@@ -133,12 +138,12 @@ class IbexaSystemInfoCollector implements SystemInfoCollector
     ];
 
     /**
-     * @var \Ibexa\Bundle\SystemInfo\SystemInfo\Collector\SystemInfoCollector
+     * @var SystemInfoCollector
      */
     private $systemInfoCollector;
 
     /**
-     * @var \Ibexa\Bundle\SystemInfo\SystemInfo\Value\ComposerSystemInfo|null
+     * @var ComposerSystemInfo|null
      */
     private $composerInfo;
 
@@ -165,7 +170,7 @@ class IbexaSystemInfoCollector implements SystemInfoCollector
      *
      * @throws \Exception
      *
-     * @return \Ibexa\Bundle\SystemInfo\SystemInfo\Value\IbexaSystemInfo
+     * @return IbexaSystemInfo
      */
     public function collect(): IbexaSystemInfo
     {
