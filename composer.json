@@ -10,8 +10,8 @@
     "require": {
         "php": " >=8.3",
         "ext-json": "*",
-        "ibexa/admin-ui": "~5.0.x-dev",
-        "ibexa/core": "~5.0.x-dev",
+        "se7enxweb/admin-ui": "^5.0.5",
+        "se7enxweb/exponential-platform-dxp-core": "^5.1.3",
         "ibexa/twig-components": "~5.0.x-dev",
         "zetacomponents/system-information": "^1.1.1"
     },
@@ -26,7 +26,7 @@
         "ibexa/notifications": "~5.0.x-dev",
         "ibexa/phpstan": "~5.0.x-dev",
         "ibexa/rector": "~5.0.x-dev",
-        "ibexa/rest": "~5.0.x-dev",
+        "se7enxweb/rest": "^5.0.11",
         "ibexa/search": "~5.0.x-dev",
         "ibexa/templated-uri-bundle": "^4.0",
         "ibexa/test-core": "~5.0.x-dev",
