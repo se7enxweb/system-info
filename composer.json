@@ -10,8 +10,8 @@
     "require": {
         "php": "^7.4 || ^8.0",
         "ext-json": "*",
-        "ibexa/core": "~4.6.0@dev",
-        "ibexa/admin-ui": "~4.6.0@dev",
+        "se7enxweb/exponential-platform-dxp-core": "^4.6.24",
+        "se7enxweb/admin-ui": "^4.6.26",
         "zetacomponents/system-information": "^1.1.1"
     },
     "require-dev": {
