@@ -12,6 +12,8 @@ use Doctrine\DBAL\Connection;
 use Ibexa\Bundle\SystemInfo\SystemInfo\Value\RepositoryMetrics;
 use Ibexa\Bundle\SystemInfo\SystemInfo\Value\RepositorySystemInfo;
 use Ibexa\Contracts\DoctrineSchema\Database\DatabasePlatformResolver;
+use Ibexa\DoctrineSchema\Database\MongoDb\MongoDbDriver;
+use Ibexa\DoctrineSchema\MongoDb\ConnectionSettings;
 use Ibexa\SystemInfo\Storage\MetricsProvider;
 
 /**
@@ -35,12 +37,30 @@ readonly class RepositorySystemInfoCollector implements SystemInfoCollector
     public function collect(): RepositorySystemInfo
     {
         $params = $this->connection->getParams();
+        $mongoDbUrl = $params[MongoDbDriver::URL_PARAMETER] ?? null;
+        if (is_string($mongoDbUrl)) {
+            return $this->describeMongoDb($mongoDbUrl);
+        }
 
         return new RepositorySystemInfo([
             'type' => $this->getDatabasePlatformName(),
             'name' => $this->connection->getDatabase(),
             'host' => $params['host'] ?? '',
             'username' => $params['user'] ?? '',
+            'repositoryMetrics' => $this->populateRepositoryMetricsData(),
+        ]);
+    }
+
+    private function describeMongoDb(string $url): RepositorySystemInfo
+    {
+        // Several servers can be named, which parse_url() does not understand. The password is never shown.
+        preg_match('#^[^/]+://(?:([^:@/]*)(?::[^@/]*)?@)?([^/?]*)#', $url, $matches);
+
+        return new RepositorySystemInfo([
+            'type' => 'mongodb',
+            'name' => ConnectionSettings::fromUrl($url)->getDatabase(),
+            'host' => $matches[2] ?? '',
+            'username' => rawurldecode($matches[1] ?? ''),
             'repositoryMetrics' => $this->populateRepositoryMetricsData(),
         ]);
     }
