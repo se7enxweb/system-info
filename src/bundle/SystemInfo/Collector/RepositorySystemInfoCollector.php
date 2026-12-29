@@ -16,6 +16,7 @@ use Ibexa\DoctrineSchema\Database\MongoDb\MongoDbDriver;
 use Ibexa\DoctrineSchema\MongoDb\Connection as MongoDbConnection;
 use Ibexa\DoctrineSchema\MongoDb\ConnectionSettings;
 use Ibexa\SystemInfo\Storage\MetricsProvider;
+use SensitiveParameter;
 
 /**
  * Collects database information using Doctrine.
@@ -52,18 +53,50 @@ readonly class RepositorySystemInfoCollector implements SystemInfoCollector
         ]);
     }
 
-    private function describeMongoDb(string $url): RepositorySystemInfo
-    {
-        // Several servers can be named, which parse_url() does not understand. The password is never shown.
-        preg_match('#^[^/]+://(?:([^:@/]*)(?::[^@/]*)?@)?([^/?]*)#', $url, $matches);
+    /**
+     * Servers and user of a MongoDB address. The password is never part of either.
+     *
+     * An address can name several servers, which parse_url() does not understand.
+     *
+     * @internal
+     *
+     * @return array{host: string, username: string}
+     */
+    public static function splitMongoDbUrl(
+        #[SensitiveParameter]
+        string $url
+    ): array {
+        $address = preg_replace('#^[^/]+://#', '', $url) ?? '';
+        $length = strcspn($address, '/?');
+        $servers = substr($address, 0, $length);
+        $credentials = '';
+        // The last one: a password that was not encoded can contain others
+        $end = strrpos($servers, '@');
+        if ($end !== false) {
+            $credentials = substr($servers, 0, $end);
+            $servers = substr($servers, $end + 1);
+        } elseif (preg_match('#^[^@]*@#', substr($address, $length), $matches) === 1
+            && preg_match('#^/[^?]*\?[^=]*=#', $matches[0]) !== 1
+        ) {
+            // Not the value of an option, so a password with a "/" or "?" that was not encoded: no server stands here
+            $servers = '';
+        }
 
+        return ['host' => $servers, 'username' => rawurldecode(explode(':', $credentials, 2)[0])];
+    }
+
+    private function describeMongoDb(
+        #[SensitiveParameter]
+        string $url
+    ): RepositorySystemInfo {
+        $address = self::splitMongoDbUrl($url);
         $mongoDb = new MongoDbConnection(ConnectionSettings::fromUrl($url));
 
         return new RepositorySystemInfo([
             'type' => 'mongodb',
             'name' => $mongoDb->getDatabase(),
-            'host' => $matches[2] ?? '',
-            'username' => rawurldecode($matches[1] ?? ''),
+            'host' => $address['host'],
+            'username' => $address['username'],
             'serverVersion' => $mongoDb->getServerVersion(),
             'lowestServerVersion' => MongoDbConnection::LOWEST_SERVER_VERSION,
             'transactionTimeLimit' => $mongoDb->getTransactionTimeLimit(),

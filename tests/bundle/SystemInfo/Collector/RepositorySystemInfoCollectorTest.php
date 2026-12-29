@@ -18,11 +18,13 @@ use Ibexa\DoctrineSchema\MongoDb\ConnectionSettings;
 use Ibexa\SystemInfo\Storage\Metrics;
 use Ibexa\SystemInfo\Storage\MetricsProvider;
 use PHPUnit\Framework\Attributes\CoversMethod;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 
 #[CoversMethod(RepositorySystemInfoCollector::class, 'collect')]
+#[CoversMethod(RepositorySystemInfoCollector::class, 'splitMongoDbUrl')]
 final class RepositorySystemInfoCollectorTest extends TestCase
 {
     private Connection & MockObject $dbalConnectionMock;
@@ -152,6 +154,50 @@ final class RepositorySystemInfoCollectorTest extends TestCase
         self::assertSame(ConnectionSettings::fromUrl($url)->getDatabase(), $value->name);
         self::assertGreaterThan(0, $value->transactionTimeLimit);
         self::assertTrue(version_compare($value->serverVersion, $value->lowestServerVersion, '>='));
+    }
+
+    #[DataProvider('provideMongoDbUrls')]
+    public function testServersAndUserOfMongoDbUrl(
+        string $url,
+        string $host,
+        string $username
+    ): void {
+        self::assertSame(
+            ['host' => $host, 'username' => $username],
+            RepositorySystemInfoCollector::splitMongoDbUrl($url)
+        );
+    }
+
+    /**
+     * Every password contains "secret" and "word", so that an expected value with a part of it would stand out.
+     *
+     * @return iterable<string, array{string, string, string}>
+     */
+    public static function provideMongoDbUrls(): iterable
+    {
+        yield 'no user' => ['mongodb://db1:27017/site', 'db1:27017', ''];
+        yield 'no user, no database' => ['mongodb://db1', 'db1', ''];
+        yield 'user without a password' => ['mongodb://editor@db1/site', 'db1', 'editor'];
+        yield 'user and password' => ['mongodb://editor:secretword@db1:27017/site', 'db1:27017', 'editor'];
+        yield 'several servers' => [
+            'mongodb://editor:secretword@db1:27017,db2:27018,db3/site?replicaSet=rs0',
+            'db1:27017,db2:27018,db3',
+            'editor',
+        ];
+        yield 'several servers, no user' => ['mongodb://db1,db2/site?replicaSet=rs0', 'db1,db2', ''];
+        yield 'DNS list' => ['mongodb+srv://editor:secretword@cluster.example/site', 'cluster.example', 'editor'];
+        yield 'DNS list, no user' => ['mongodb+srv://cluster.example/site', 'cluster.example', ''];
+        yield 'encoded user' => ['mongodb://site%40home%3Aone:secretword@db1/site', 'db1', 'site@home:one'];
+        yield 'encoded password' => ['mongodb://editor:secret%40%3A%2F%3F%25%23word@db1/site', 'db1', 'editor'];
+        yield 'options without a database' => ['mongodb://editor:secretword@db1?tls=true', 'db1', 'editor'];
+        yield 'IPv6' => ['mongodb://editor:secretword@[::1]:27017/site', '[::1]:27017', 'editor'];
+        yield 'at sign in an option' => ['mongodb://editor:secretword@db1/site?appName=a@b', 'db1', 'editor'];
+        yield 'at sign in an option, no user' => ['mongodb://db1/site?appName=a@b', 'db1', ''];
+        // Not valid, but no reason to show the password
+        yield 'password with an at sign' => ['mongodb://editor:secret@word@db1/site', 'db1', 'editor'];
+        yield 'password with a colon' => ['mongodb://editor:secret:word@db1/site', 'db1', 'editor'];
+        yield 'password with a slash' => ['mongodb://editor:secret/word@db1/site', '', ''];
+        yield 'password with a question mark' => ['mongodb://editor:secret?word@db1/site', '', ''];
     }
 
     public function testWhatOnlyMongoDbHasIsNotListedForOtherDatabases(): void
