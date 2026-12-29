@@ -197,6 +197,8 @@ final class RepositorySystemInfoCollectorTest extends TestCase
         yield 'password with an at sign' => ['mongodb://editor:secret@word@db1/site', 'db1', 'editor'];
         yield 'password with a colon' => ['mongodb://editor:secret:word@db1/site', 'db1', 'editor'];
         yield 'password with a slash' => ['mongodb://editor:secret/word@db1/site', '', ''];
+        yield 'password with an at sign and a slash' => ['mongodb://editor:secret@wo/rd@db1/site', '', 'editor'];
+        yield 'password like an option' => ['mongodb://editor:secret/x?y=word@db1/site', '', ''];
         yield 'password with a question mark' => ['mongodb://editor:secret?word@db1/site', '', ''];
     }
 

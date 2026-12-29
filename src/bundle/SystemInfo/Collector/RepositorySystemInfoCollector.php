@@ -66,19 +66,18 @@ readonly class RepositorySystemInfoCollector implements SystemInfoCollector
         #[SensitiveParameter]
         string $url
     ): array {
-        $address = preg_replace('#^[^/]+://#', '', $url) ?? '';
-        $length = strcspn($address, '/?');
-        $servers = substr($address, 0, $length);
+        [$address] = explode('?', preg_replace('#^[^/]+://#', '', $url) ?? '', 2);
+        [$servers, $path] = explode('/', $address, 2) + [1 => ''];
         $credentials = '';
         // The last one: a password that was not encoded can contain others
         $end = strrpos($servers, '@');
         if ($end !== false) {
             $credentials = substr($servers, 0, $end);
             $servers = substr($servers, $end + 1);
-        } elseif (preg_match('#^[^@]*@#', substr($address, $length), $matches) === 1
-            && preg_match('#^/[^?]*\?[^=]*=#', $matches[0]) !== 1
-        ) {
-            // Not the value of an option, so a password with a "/" or "?" that was not encoded: no server stands here
+        }
+        // With a password that was not encoded, a part of it can stand where the servers are expected
+        $server = '(?:\[[0-9a-f:.]+\]|[\w.%-]+)(?::\d+)?';
+        if (str_contains($path, '@') || preg_match("#^$server(?:,$server)*$#Di", $servers) !== 1) {
             $servers = '';
         }
 
