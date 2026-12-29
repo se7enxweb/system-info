@@ -58,6 +58,18 @@
                     <td class="ibexa-table__cell">{{ 'repository.username'|trans|desc('Username') }}</td>
                     <td class="ibexa-table__cell">{{ info.username }}</td>
                 </tr>
+                {% if info.type == 'mongodb' %}
+                    <tr class="ibexa-table__row">
+                        <td class="ibexa-table__cell">{{ 'repository.transaction_time_limit'|trans|desc('Time limit of a transaction') }}</td>
+                        <td class="ibexa-table__cell">
+                            {% if info.transactionTimeLimit is null %}
+                                {{ 'repository.transaction_time_limit.unknown'|trans|desc('Unknown, the account may not read transactionLifetimeLimitSeconds') }}
+                            {% else %}
+                                {{ 'repository.transaction_time_limit.seconds'|trans({'%seconds%': info.transactionTimeLimit})|desc('%seconds% seconds (transactionLifetimeLimitSeconds)') }}
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endif %}
             </tbody>
         </table>
     </div>

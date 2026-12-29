@@ -13,6 +13,7 @@ use Ibexa\Bundle\SystemInfo\SystemInfo\Value\RepositoryMetrics;
 use Ibexa\Bundle\SystemInfo\SystemInfo\Value\RepositorySystemInfo;
 use Ibexa\Contracts\DoctrineSchema\Database\DatabasePlatformResolver;
 use Ibexa\DoctrineSchema\Database\MongoDb\MongoDbDriver;
+use Ibexa\DoctrineSchema\MongoDb\Connection as MongoDbConnection;
 use Ibexa\DoctrineSchema\MongoDb\ConnectionSettings;
 use Ibexa\SystemInfo\Storage\MetricsProvider;
 
@@ -56,11 +57,14 @@ readonly class RepositorySystemInfoCollector implements SystemInfoCollector
         // Several servers can be named, which parse_url() does not understand. The password is never shown.
         preg_match('#^[^/]+://(?:([^:@/]*)(?::[^@/]*)?@)?([^/?]*)#', $url, $matches);
 
+        $mongoDb = new MongoDbConnection(ConnectionSettings::fromUrl($url));
+
         return new RepositorySystemInfo([
             'type' => 'mongodb',
-            'name' => ConnectionSettings::fromUrl($url)->getDatabase(),
+            'name' => $mongoDb->getDatabase(),
             'host' => $matches[2] ?? '',
             'username' => rawurldecode($matches[1] ?? ''),
+            'transactionTimeLimit' => $mongoDb->getTransactionTimeLimit(),
             'repositoryMetrics' => $this->populateRepositoryMetricsData(),
         ]);
     }

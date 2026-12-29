@@ -186,6 +186,21 @@
         <target state="new">Published content object</target>
         <note>key: repository.published_content_objects_count</note>
       </trans-unit>
+      <trans-unit id="d2ffac2c075f00ba3fc39fcf85da7e8075038715" resname="repository.transaction_time_limit">
+        <source>Time limit of a transaction</source>
+        <target state="new">Time limit of a transaction</target>
+        <note>key: repository.transaction_time_limit</note>
+      </trans-unit>
+      <trans-unit id="3ed788007bde35c790580c6748b86f3bfd985d5d" resname="repository.transaction_time_limit.seconds">
+        <source>%seconds% seconds (transactionLifetimeLimitSeconds)</source>
+        <target state="new">%seconds% seconds (transactionLifetimeLimitSeconds)</target>
+        <note>key: repository.transaction_time_limit.seconds</note>
+      </trans-unit>
+      <trans-unit id="a74046c06e3163b687dcbacdbe3a81737260ce77" resname="repository.transaction_time_limit.unknown">
+        <source>Unknown, the account may not read transactionLifetimeLimitSeconds</source>
+        <target state="new">Unknown, the account may not read transactionLifetimeLimitSeconds</target>
+        <note>key: repository.transaction_time_limit.unknown</note>
+      </trans-unit>
       <trans-unit id="b5b5d12b45fa443c42cf45488d124305c39df1d5" resname="repository.type">
         <source>Type</source>
         <target state="new">Type</target>

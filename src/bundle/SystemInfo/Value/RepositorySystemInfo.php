@@ -23,5 +23,11 @@ final class RepositorySystemInfo extends ValueObject implements SystemInfo
 
     public string $username;
 
+    /**
+     * MongoDB only, and not set for other databases: the seconds a transaction may take, or null when the account may
+     * not read the server setting transactionLifetimeLimitSeconds.
+     */
+    public ?int $transactionTimeLimit;
+
     public RepositoryMetrics $repositoryMetrics;
 }
