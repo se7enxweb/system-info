@@ -64,6 +64,8 @@ readonly class RepositorySystemInfoCollector implements SystemInfoCollector
             'name' => $mongoDb->getDatabase(),
             'host' => $matches[2] ?? '',
             'username' => rawurldecode($matches[1] ?? ''),
+            'serverVersion' => $mongoDb->getServerVersion(),
+            'lowestServerVersion' => MongoDbConnection::LOWEST_SERVER_VERSION,
             'transactionTimeLimit' => $mongoDb->getTransactionTimeLimit(),
             'repositoryMetrics' => $this->populateRepositoryMetricsData(),
         ]);

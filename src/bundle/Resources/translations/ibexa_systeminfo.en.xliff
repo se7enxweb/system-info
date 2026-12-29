@@ -186,6 +186,16 @@
         <target state="new">Published content object</target>
         <note>key: repository.published_content_objects_count</note>
       </trans-unit>
+      <trans-unit id="0c2e437ffe5c828981de0f1374916f5d0ad7da93" resname="repository.server_version">
+        <source>Server version</source>
+        <target state="new">Server version</target>
+        <note>key: repository.server_version</note>
+      </trans-unit>
+      <trans-unit id="e669b84ad3da9326d8412ae50f566ba921f7d399" resname="repository.server_version.value">
+        <source>%version% (%lowest% or later is needed)</source>
+        <target state="new">%version% (%lowest% or later is needed)</target>
+        <note>key: repository.server_version.value</note>
+      </trans-unit>
       <trans-unit id="d2ffac2c075f00ba3fc39fcf85da7e8075038715" resname="repository.transaction_time_limit">
         <source>Time limit of a transaction</source>
         <target state="new">Time limit of a transaction</target>

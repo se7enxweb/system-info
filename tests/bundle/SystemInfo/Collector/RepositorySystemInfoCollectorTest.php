@@ -151,9 +151,10 @@ final class RepositorySystemInfoCollectorTest extends TestCase
         self::assertSame('mongodb', $value->type);
         self::assertSame(ConnectionSettings::fromUrl($url)->getDatabase(), $value->name);
         self::assertGreaterThan(0, $value->transactionTimeLimit);
+        self::assertTrue(version_compare($value->serverVersion, $value->lowestServerVersion, '>='));
     }
 
-    public function testTheTimeLimitIsNotListedForOtherDatabases(): void
+    public function testWhatOnlyMongoDbHasIsNotListedForOtherDatabases(): void
     {
         $this->dbalConnectionMock
             ->expects($this->once())
@@ -176,9 +177,9 @@ final class RepositorySystemInfoCollectorTest extends TestCase
             ->method('getValue')
             ->willReturn(1);
 
-        self::assertStringNotContainsString(
-            'transactionTimeLimit',
-            json_encode($this->repositoryCollector->collect(), JSON_THROW_ON_ERROR)
-        );
+        $values = json_encode($this->repositoryCollector->collect(), JSON_THROW_ON_ERROR);
+
+        self::assertStringNotContainsString('transactionTimeLimit', $values);
+        self::assertStringNotContainsString('serverVersion', $values);
     }
 }

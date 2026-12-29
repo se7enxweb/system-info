@@ -60,6 +60,10 @@
                 </tr>
                 {% if info.type == 'mongodb' %}
                     <tr class="ibexa-table__row">
+                        <td class="ibexa-table__cell">{{ 'repository.server_version'|trans|desc('Server version') }}</td>
+                        <td class="ibexa-table__cell">{{ 'repository.server_version.value'|trans({'%version%': info.serverVersion, '%lowest%': info.lowestServerVersion})|desc('%version% (%lowest% or later is needed)') }}</td>
+                    </tr>
+                    <tr class="ibexa-table__row">
                         <td class="ibexa-table__cell">{{ 'repository.transaction_time_limit'|trans|desc('Time limit of a transaction') }}</td>
                         <td class="ibexa-table__cell">
                             {% if info.transactionTimeLimit is null %}
