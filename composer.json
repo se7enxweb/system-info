@@ -1,7 +1,7 @@
 {
     "name": "se7enxweb/system-info",
     "description": "Providing information about the system Ibexa is running on, and Ibexa install itself",
-    "license": "(GPL-2.0-only or proprietary)",
+    "license": "GPL-2.0-or-later",
     "type": "ibexa-bundle",
     "replace": {
         "ezsystems/ez-support-tools": "*",
@@ -25,7 +25,6 @@
         "ibexa/fieldtype-richtext": "~6.0.x-dev",
         "ibexa/http-cache": "~6.0.x-dev",
         "ibexa/notifications": "~6.0.x-dev",
-        "ibexa/phpstan": "~6.0.x-dev",
         "ibexa/rector": "~6.0.x-dev",
         "ibexa/rest": "~6.0.x-dev",
         "ibexa/search": "~6.0.x-dev",
