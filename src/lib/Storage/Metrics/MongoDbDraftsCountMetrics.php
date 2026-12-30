@@ -26,6 +26,11 @@ final readonly class MongoDbDraftsCountMetrics implements Metrics
 
     public function getValue(): int
     {
+        return $this->storage->readAtOnce(fn (): int => $this->countDrafts());
+    }
+
+    private function countDrafts(): int
+    {
         $drafts = array_count_values($this->storage->findColumn(
             ContentGateway::CONTENT_VERSION_TABLE,
             'contentobject_id',
