@@ -180,3 +180,45 @@ services:
         tags:
             - name: !php/const \Ibexa\Bundle\SystemInfo\DependencyInjection\IbexaSystemInfoExtension::SERVICE_TAG
               identifier: persistenceCacheAdapter
+
+    # The same numbers when the database is MongoDB
+    ibexa.system_info.metrics.mongodb.published:
+        class: Ibexa\SystemInfo\Storage\Metrics\MongoDbCountMetrics
+        arguments:
+            - '@Ibexa\Core\Persistence\Legacy\MongoDb\Storage'
+            - !php/const Ibexa\Core\Persistence\Legacy\Content\Gateway::CONTENT_ITEM_TABLE
+            - { status: !php/const Ibexa\Contracts\Core\Persistence\Content\ContentInfo::STATUS_PUBLISHED }
+        tags:
+            - { name: ibexa.mongodb.replaces, service: 'Ibexa\SystemInfo\Storage\Metrics\PublishedContentObjectsCountMetrics' }
+
+    ibexa.system_info.metrics.mongodb.users:
+        class: Ibexa\SystemInfo\Storage\Metrics\MongoDbCountMetrics
+        arguments:
+            - '@Ibexa\Core\Persistence\Legacy\MongoDb\Storage'
+            - !php/const Ibexa\Core\Persistence\Legacy\User\Gateway::USER_TABLE
+        tags:
+            - { name: ibexa.mongodb.replaces, service: 'Ibexa\SystemInfo\Storage\Metrics\UsersCountMetrics' }
+
+    ibexa.system_info.metrics.mongodb.drafts:
+        class: Ibexa\SystemInfo\Storage\Metrics\MongoDbDraftsCountMetrics
+        arguments:
+            - '@Ibexa\Core\Persistence\Legacy\MongoDb\Storage'
+        tags:
+            - { name: ibexa.mongodb.replaces, service: 'Ibexa\SystemInfo\Storage\Metrics\DraftsCountMetrics' }
+
+    ibexa.system_info.metrics.mongodb.versions:
+        class: Ibexa\SystemInfo\Storage\Metrics\MongoDbCountMetrics
+        arguments:
+            - '@Ibexa\Core\Persistence\Legacy\MongoDb\Storage'
+            - !php/const Ibexa\Core\Persistence\Legacy\Content\Gateway::CONTENT_VERSION_TABLE
+        tags:
+            - { name: ibexa.mongodb.replaces, service: 'Ibexa\SystemInfo\Storage\Metrics\VersionsCountMetrics' }
+
+    ibexa.system_info.metrics.mongodb.content_types:
+        class: Ibexa\SystemInfo\Storage\Metrics\MongoDbCountMetrics
+        arguments:
+            - '@Ibexa\Core\Persistence\Legacy\MongoDb\Storage'
+            - !php/const Ibexa\Core\Persistence\Legacy\Content\Type\Gateway::CONTENT_TYPE_TABLE
+            - { status: !php/const Ibexa\Contracts\Core\Persistence\Content\Type::STATUS_DEFINED }
+        tags:
+            - { name: ibexa.mongodb.replaces, service: 'Ibexa\SystemInfo\Storage\Metrics\ContentTypesCountMetrics' }

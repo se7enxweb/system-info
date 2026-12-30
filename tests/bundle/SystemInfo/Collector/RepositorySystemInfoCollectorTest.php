@@ -13,6 +13,8 @@ use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
 use Ibexa\Bundle\SystemInfo\SystemInfo\Collector\RepositorySystemInfoCollector;
 use Ibexa\Bundle\SystemInfo\SystemInfo\Value\RepositoryMetrics;
 use Ibexa\Bundle\SystemInfo\SystemInfo\Value\RepositorySystemInfo;
+use Ibexa\DoctrineSchema\Database\MongoDb\MongoDbDriver;
+use Ibexa\DoctrineSchema\MongoDb\ConnectionSettings;
 use Ibexa\SystemInfo\Storage\Metrics;
 use Ibexa\SystemInfo\Storage\MetricsProvider;
 use PHPUnit\Framework\Attributes\CoversMethod;
@@ -123,5 +125,63 @@ final class RepositorySystemInfoCollectorTest extends TestCase
         $value = $this->repositoryCollector->collect();
 
         self::assertEquals($expected, $value);
+    }
+
+    public function testCollectOnMongoDb(): void
+    {
+        $url = getenv('MONGODB_URL');
+        if (!is_string($url) || $url === '') {
+            self::markTestSkipped('The environment variable MONGODB_URL names no server');
+        }
+        $this->dbalConnectionMock
+            ->expects($this->once())
+            ->method('getParams')
+            ->willReturn([MongoDbDriver::URL_PARAMETER => $url]);
+        $this->metricsProviderMock
+            ->expects($this->exactly(5))
+            ->method('provideMetrics')
+            ->willReturn($this->metricsMock);
+        $this->metricsMock
+            ->expects($this->exactly(5))
+            ->method('getValue')
+            ->willReturn(1);
+
+        $value = $this->repositoryCollector->collect();
+
+        self::assertSame('mongodb', $value->type);
+        self::assertSame(ConnectionSettings::fromUrl($url)->getDatabase(), $value->name);
+        self::assertGreaterThan(0, $value->transactionTimeLimit);
+        self::assertSame('', $value->host);
+        self::assertSame('', $value->username);
+        self::assertTrue(version_compare($value->serverVersion, $value->lowestServerVersion, '>='));
+    }
+
+    public function testWhatOnlyMongoDbHasIsNotListedForOtherDatabases(): void
+    {
+        $this->dbalConnectionMock
+            ->expects($this->once())
+            ->method('getParams')
+            ->willReturn([]);
+        $this->dbalConnectionMock
+            ->expects($this->once())
+            ->method('getDatabasePlatform')
+            ->willReturn($this->dbalPlatformMock);
+        $this->dbalConnectionMock
+            ->expects($this->once())
+            ->method('getDatabase')
+            ->willReturn('ibexa_db');
+        $this->metricsProviderMock
+            ->expects($this->exactly(5))
+            ->method('provideMetrics')
+            ->willReturn($this->metricsMock);
+        $this->metricsMock
+            ->expects($this->exactly(5))
+            ->method('getValue')
+            ->willReturn(1);
+
+        $values = json_encode($this->repositoryCollector->collect(), JSON_THROW_ON_ERROR);
+
+        self::assertStringNotContainsString('transactionTimeLimit', $values);
+        self::assertStringNotContainsString('serverVersion', $values);
     }
 }
