@@ -27,7 +27,7 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\UX\TwigComponent\TwigComponentBundle;
 use Symfony\WebpackEncoreBundle\WebpackEncoreBundle;
 
-final class Kernel extends IbexaTestKernel
+class Kernel extends IbexaTestKernel
 {
     public function registerBundles(): iterable
     {
