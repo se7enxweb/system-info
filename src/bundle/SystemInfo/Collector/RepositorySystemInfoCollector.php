@@ -39,7 +39,8 @@ readonly class RepositorySystemInfoCollector implements SystemInfoCollector
     public function collect(): RepositorySystemInfo
     {
         $params = $this->connection->getParams();
-        $mongoDbUrl = $params[MongoDbDriver::URL_PARAMETER] ?? null;
+        // An earlier doctrine-schema has no driver for MongoDB
+        $mongoDbUrl = class_exists(MongoDbDriver::class) ? $params[MongoDbDriver::URL_PARAMETER] ?? null : null;
         if (is_string($mongoDbUrl)) {
             return $this->describeMongoDb($mongoDbUrl);
         }
