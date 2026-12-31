@@ -27,7 +27,7 @@ final class IbexaSystemInfoExtension extends Extension implements PrependExtensi
     /**
      * Product name exposed in the X-Powered-By header, regardless of the installed edition.
      */
-    private const string POWERED_BY_PRODUCT_NAME = 'Cohesivo CMS';
+    private const string POWERED_BY_PRODUCT_NAME = IbexaSystemInfo::PRODUCT_NAME_OSS;
 
     public function getAlias(): string
     {
