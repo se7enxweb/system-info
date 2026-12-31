@@ -19,7 +19,7 @@ use Ibexa\SystemInfo\Value\Stability;
  */
 final class IbexaSystemInfo extends ValueObject implements SystemInfo
 {
-    public const string PRODUCT_NAME_OSS = 'Ibexa Open Source';
+    public const string PRODUCT_NAME_OSS = 'Exponential Open Source';
 
     public const array PRODUCT_NAME_VARIANTS = [
         'oss' => self::PRODUCT_NAME_OSS,

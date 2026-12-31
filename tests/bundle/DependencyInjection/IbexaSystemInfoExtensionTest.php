@@ -71,7 +71,7 @@ final class IbexaSystemInfoExtensionTest extends AbstractExtensionTestCase
 
         $this->assertContainerBuilderHasParameter(
             self::POWERED_BY_NAME_PARAMETER,
-            'Cohesivo CMS'
+            'Exponential Open Source'
         );
     }
 
